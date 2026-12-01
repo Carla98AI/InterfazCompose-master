@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- INTERNET: conexión con el backend Spring Boot. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- NOTIFICACIONES: permiso para Android 13 o superior. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- VIBRATE: permite la vibración de confirmación. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+
+    <!-- APPLICATION: configuración general de la aplicación. -->
+    <!-- Permite HTTP, respaldos y define iconos y tema visual. -->
+    <application
+        android:usesCleartextTraffic="true"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.InterfazCompose">
+
+        <!-- ACTIVITY: MainActivity es la actividad principal. -->
+        <!-- EXPORTED: permite iniciarla desde el launcher. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.InterfazCompose">
+
+            <!-- INTENT-FILTER: configura el inicio de la app. -->
+            <intent-filter>
+
+                <!-- MAIN: identifica la actividad principal. -->
+                <action android:name="android.intent.action.MAIN" />
+
+                <!-- LAUNCHER: permite abrir la app desde su icono. -->
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+
+
+        <!-- FILEPROVIDER: Estamos declarando un proveedor de contenido llamado FileProvider,
+          perteneciente a la biblioteca AndroidX, que permite compartir archivos
+          mediante una URI segura. -->
+        <!-- CONEXIÓN: HomeScreen.kt y cámara del dispositivo. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>
