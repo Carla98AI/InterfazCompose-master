@@ -14,6 +14,8 @@
  */
 
 import java.util.Properties
+//firma: 38-43 -- 89–101: signingConfigs -- 106–136: conf debug y release.
+//retrofit: 227 -> fittingroomapi.
 
 // PLUGINS: habilitan herramientas para construir la app.
 plugins {

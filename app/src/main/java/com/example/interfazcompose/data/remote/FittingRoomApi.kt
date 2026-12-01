@@ -18,6 +18,10 @@ import retrofit2.http.Path
 // y los datos que viajan en formato JSON.
 // CONEXIÓN: FittingRoomRepository.kt usa esta interfaz mediante Retrofit.
 
+//En Rincón Sur, Retrofit permite que nuestra aplicación Android se comunique con el backend
+// Spring Boot para consultar, crear, modificar y eliminar probadores e historiales.
+//Retrofit no crea tablas, no administra MySQL y no es el servidor. Es el cliente HTTP que realiza las peticiones.
+
 // DTO: probador tal como lo entrega el backend (tabla "probadores").
 data class RoomDto(
     val id: Int,              // Identificador del probador.
