@@ -364,9 +364,6 @@ adb shell dumpsys package com.example.interfazcompose | Select-String "versionCo
 
 Para que Android permita actualizar una aplicación existente, ambas versiones deben mantener el mismo identificador de aplicación y una firma digital compatible.
 
-### Seguridad
-
-El archivo JKS y sus credenciales deben mantenerse protegidos y no publicarse en repositorios de acceso público.
 
 
 ## Arquitectura
