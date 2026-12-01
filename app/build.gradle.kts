@@ -84,11 +84,15 @@ android {
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
-    // SIGNING CONFIGS: firma digital del APK con el archivo .jks.
+
+// SIGNING CONFIGS: firma digital del APK con el archivo .jks.
     signingConfigs {
         create("release") {
             storeFile = rootProject.file(
-                keystoreProperties.getProperty("storeFile", "keystore/rincon-sur-release.jks")
+                keystoreProperties.getProperty(
+                    "storeFile",
+                    "keystore/rincon-sur-release.jks"
+                )
             )
             storePassword = keystoreProperties.getProperty("storePassword")
             keyAlias = keystoreProperties.getProperty("keyAlias")
@@ -96,8 +100,22 @@ android {
         }
     }
 
-    // BUILD TYPES: configura las versiones de compilación.
+// BUILD TYPES: configura las versiones de compilación.
     buildTypes {
+
+        // DEBUG: configuración para desarrollo y pruebas.
+        debug {
+
+            // FIRMA: utiliza el mismo JKS que la versión release.
+            // Evita conflictos de firma al ejecutar Run desde Android Studio.
+            signingConfig = signingConfigs.getByName("release")
+
+            // DEBUGGABLE: permite depurar la aplicación.
+            isDebuggable = true
+
+            // MINIFY: no reduce ni ofusca el código.
+            isMinifyEnabled = false
+        }
 
         // RELEASE: configuración para distribuir la app.
         release {
@@ -117,6 +135,7 @@ android {
             )
         }
     }
+
 
     // COMPILE OPTIONS: compatibilidad con Java 11.
     compileOptions {
