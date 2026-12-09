@@ -1,3 +1,4 @@
+
 [versions]
 agp = "8.12.0"
 kotlin = "2.0.21"
@@ -16,6 +17,9 @@ ksp = "2.0.21-1.0.25"
 mockk = "1.13.13"
 coroutinesTest = "1.9.0"
 kover = "0.9.1"
+
+# CAMERAX: versión de las bibliotecas de cámara.
+cameraX = "1.4.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -42,6 +46,22 @@ retrofit-gson = { group = "com.squareup.retrofit2", name = "converter-gson", ver
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
+
+# ==========================================
+# CAMERAX: BIBLIOTECAS DE CÁMARA
+# ==========================================
+
+# Funcionalidades principales de CameraX.
+androidx-camera-core = { group = "androidx.camera", name = "camera-core", version.ref = "cameraX" }
+
+# Comunicación con el hardware de cámara.
+androidx-camera-camera2 = { group = "androidx.camera", name = "camera-camera2", version.ref = "cameraX" }
+
+# Vinculación de la cámara con el ciclo de vida.
+androidx-camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", version.ref = "cameraX" }
+
+# Componentes para visualizar la cámara.
+androidx-camera-view = { group = "androidx.camera", name = "camera-view", version.ref = "cameraX" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -12,20 +12,20 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 // FUNCIÓN: configura la base de datos local y sus migraciones.
 // CONEXIÓN: entrega RoomDao al Repository para acceder a SQLite.
 
-// DATABASE: registra las dos tablas y la versión actual.
+// @DATABASE: registra las dos tablas y la versión actual.
+// anotación de la biblioteca Room que identifica una clase
+// como la clase principal de nuestra base de datos local.
 @Database(
-    entities = [
-        RoomEntity::class,
-        RoomUsageEntity::class
-    ],
+    entities = [ RoomEntity::class, RoomUsageEntity::class], // estas dos clases apuntan a la BD.
     version = 4,
     exportSchema = false
 )
+
 abstract class FittingRoomDatabase : RoomDatabase() {
 
     // ROOMDAO: proporciona acceso a las consultas de SQLite.
-    // Room genera automáticamente su implementación.
-    abstract fun roomDao(): RoomDao
+    // Room genera automáticamente su implementación desde RoomDao.
+    abstract fun roomDao(): RoomDao //no tiene parametros de entrada.
 
     // COMPANION OBJECT: administra migraciones e instancia única.
     companion object {
@@ -92,18 +92,19 @@ abstract class FittingRoomDatabase : RoomDatabase() {
         // GET: obtiene o crea la base de datos.
         // SINGLETON: mantiene una sola instancia en la aplicación.
         fun get(context: Context): FittingRoomDatabase =
-            instance ?: synchronized(this) {
 
-                // SYNCHRONIZED: evita crear varias instancias simultáneas.
+            //Mediante el operador Elvis verificamos si la instancia existe. Si no existe,
+            // utilizamos synchronized para evitar que se creen varias instancias simultáneamente.
+            instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(
 
-                    // APPLICATIONCONTEXT: contexto de toda la aplicación.
+                    // 1.APPLICATIONCONTEXT: contexto de toda la aplicación.
                     context.applicationContext,
 
-                    // Clase que define la base de datos.
+                    // 2. Clase que define la base de datos.
                     FittingRoomDatabase::class.java,
 
-                    // Nombre del archivo SQLite.
+                    // 3.Nombre del archivo SQLite.
                     "rincon_sur.db"
 
                 )

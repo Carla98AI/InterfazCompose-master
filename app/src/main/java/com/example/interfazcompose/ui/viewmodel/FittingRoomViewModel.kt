@@ -1,7 +1,7 @@
 package com.example.interfazcompose.ui.viewmodel
 
 import android.app.Application
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModel //nace , vive o muere una pantalla
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.interfazcompose.data.local.RoomUsageEntity
@@ -29,6 +29,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+//60
+
 // ESTADO DEL CLIMA: lo que muestra la tarjeta de la API externa.
 sealed interface WeatherUiState {
     data object Loading : WeatherUiState
@@ -44,7 +46,9 @@ class FittingRoomViewModel(
     private val weatherRepository: WeatherRepository,
     // NOTIFICADOR: muestra el aviso de ocupación prolongada; true si lo mostró.
     private val notifier: (FittingRoom) -> Boolean,
+    // VALIDATOR: valida las reglas de negocio para asignar un probador.
     private val validator: AssignmentValidator = AssignmentValidator(),
+    // USAGEVALIDATOR: valida los datos de los registros del historial.
     private val usageValidator: UsageValidator = UsageValidator(),
     // DISPATCHER: hilo donde se ejecutan red y base de datos.
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
@@ -52,9 +56,12 @@ class FittingRoomViewModel(
     private val autoRefreshMillis: Long = 15_000L,
     private val clock: () -> Long = System::currentTimeMillis
 ) : ViewModel() {
+    //FittingRoomViewModel hereda de la clase ViewModel, perteneciente a Android
+    // Jetpack, lo que nos permite administrar los estados y utilizar herramientas como viewModelScope.
+
 
     // STATEFLOW: probadores observables; stateIn adapta el flujo del Repository.
-    val rooms: StateFlow<List<FittingRoom>> = repository.rooms.stateIn(
+    val rooms: StateFlow<List<FittingRoom>> = repository.rooms.stateIn( //se asigna un valor.
         viewModelScope,
         SharingStarted.WhileSubscribed(5_000),
         emptyList()

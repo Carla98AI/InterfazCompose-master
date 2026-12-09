@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <!-- Hardware de cámara: no obligatorio para instalar la app -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
 
+    <!-- Con required en false indicamos que la cámara no es obligatoria para instalar la aplicación. -->
+  <uses-feature
+      android:name="android.hardware.camera.any"
+      android:required="false" />
+
+  <!-- Permiso de cámara -->
+    <uses-permission android:name="android.permission.CAMERA" />
     <!-- INTERNET: conexión con el backend Spring Boot. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- NOTIFICACIONES: permiso para Android 13 o superior. -->

@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
 
 // DAO: consultas de Room/SQLite. La base local es una copia de lo que
 // entrega el backend, para que la pantalla siga mostrando datos sin conexión.
-@Dao //notacion que le permite a la interfaz comportarse como un DAO
+@Dao //notacion que le permite a la interfaz comportarse como un DAO, viene de room
 interface RoomDao {
 
     // ---------- PROBADORES ----------
@@ -27,6 +27,7 @@ interface RoomDao {
     suspend fun getRoom(roomId: Int): RoomEntity?
 
     // SAVE: inserta o reemplaza varios probadores.
+    //OnConflict: si hay problemas reemplaza por el espacio sgte
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun saveAll(rooms: List<RoomEntity>)
 
@@ -56,7 +57,8 @@ interface RoomDao {
         usages: List<RoomUsageEntity>
     )
 
-    // UPDATE: modifica un registro existente.
+    // UPDATE: viene de libreria room, permite actualizar a traves de una
+    //corrutina que contiene parametros de entrada
     @Update
     suspend fun updateUsage(
         usage: RoomUsageEntity

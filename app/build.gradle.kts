@@ -185,11 +185,25 @@ kover {
 // DEPENDENCIES: librerías utilizadas por la aplicación.
 dependencies {
 
+    // ==========================================
+// CÁMARA: DEPENDENCIAS
+// ==========================================
+
+// Funcionalidades principales de CameraX.
+    implementation(libs.androidx.camera.core)
+
+// Comunicación con el hardware de cámara.
+    implementation(libs.androidx.camera.camera2)
+
+// Vincula la cámara con el ciclo de vida.
+    implementation(libs.androidx.camera.lifecycle)
+
+// Componentes para visualizar la cámara.
+    implementation(libs.androidx.camera.view)
+
     // CORE KTX(camara): funciones de Android adaptadas a Kotlin.
     implementation(libs.androidx.core.ktx)
 
-    // LIFECYCLE: componentes vinculados al ciclo de vida.
-    implementation(libs.androidx.lifecycle.runtime.ktx)
 
     // ACTIVITY COMPOSE(camara): integra Compose con MainActivity.
     implementation(libs.androidx.activity.compose)
@@ -212,6 +226,8 @@ dependencies {
     // ICONS: iconos para la interfaz de usuario.
     implementation(libs.androidx.compose.icons)
 
+    //DEPENDENCIAS DE ROOM.
+
     // ROOM RUNTIME: motor de persistencia local.
     implementation(libs.androidx.room.runtime)
 
@@ -220,6 +236,9 @@ dependencies {
 
     // ROOM COMPILER: genera implementaciones de DAO y BD.
     ksp(libs.androidx.room.compiler)
+
+    // LIFECYCLE-ROOM: componentes vinculados al ciclo de vida.
+    implementation(libs.androidx.lifecycle.runtime.ktx)
 
     // WORKMANAGER: programa trabajos en segundo plano.
     // CONEXIÓN: OccupancyAlertWorker.kt.
@@ -250,10 +269,6 @@ dependencies {
     // ESPRESSO: pruebas de interacción con la interfaz.
     androidTestImplementation(libs.androidx.espresso.core)
 
-    // ANIMATION COMPOSE BOM: versiones coordinadas para pruebas.
-    androidTestImplementation(
-        platform(libs.androidx.compose.bom)
-    )
 
     // COMPOSE TEST: pruebas de componentes Compose.
     androidTestImplementation(

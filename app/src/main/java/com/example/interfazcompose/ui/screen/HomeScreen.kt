@@ -107,6 +107,9 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+// ==========================================
+// 01. ENUMS: NAVEGACIÓN, FILTROS, ROLES Y FOTOS
+// ==========================================
 
 // ENUM: define las secciones disponibles en la navegación.
 // define los destinos
@@ -118,12 +121,16 @@ private enum class AppRole(val label: String) { ADMIN("Administrador"), USER("In
 // ENUM: identifica si la foto es de ocupación o limpieza.
 private enum class PhotoKind { OCCUPANCY, CLEANING }
 
-@OptIn(ExperimentalMaterial3Api::class)
+// ==========================================
+// 02. HOMESCREEN: PANTALLA PRINCIPAL
+// ==========================================
+@OptIn(ExperimentalMaterial3Api::class) //Acepta explícitamente el uso de API experimentales.
 @Composable
 // PANTALLA: coordina acceso, navegación, cámara y diálogos.
 // CONEXIÓN: observa el ViewModel y le envía las acciones del usuario.
 fun HomeScreen(rooms: List<FittingRoom>, now: Long, viewModel: FittingRoomViewModel) {
     // ESTADO: conserva la sección elegida al recrear la pantalla.
+    // ----- 02.1 ESTADOS LOCALES DE LA VISTA -----
     var destination by rememberSaveable { mutableStateOf(Destination.HOME) }
     // ESTADO: conserva el rol seleccionado.
     var selectedRole by rememberSaveable { mutableStateOf<AppRole?>(null) }
@@ -131,7 +138,10 @@ fun HomeScreen(rooms: List<FittingRoom>, now: Long, viewModel: FittingRoomViewMo
     var accessError by rememberSaveable { mutableStateOf(false) }
     var assignRoom by remember { mutableStateOf<FittingRoom?>(null) }
     var editRoom by remember { mutableStateOf<FittingRoom?>(null) }
+    // ----- 02.2 CONEXIÓN CON VIEWMODEL -----
     val context = LocalContext.current
+    //Esta función transforma el flujo observable del ViewModel en
+    //un estado que puede observar Jetpack Compose.
     // STATEFLOW: muestra errores de validación del ViewModel.
     val errors by viewModel.formErrors.collectAsState()
     // STATEFLOW: actualiza el historial cuando cambian los datos.
@@ -149,7 +159,11 @@ fun HomeScreen(rooms: List<FittingRoom>, now: Long, viewModel: FittingRoomViewMo
     // STATEFLOW: errores de los formularios de historial y de probadores.
     val usageErrors by viewModel.usageErrors.collectAsState()
     val roomNameError by viewModel.roomNameError.collectAsState()
+    //Mediante collectAsState observamos los estados expuestos por nuestro ViewModel.
+    // De esta manera, cuando se modifican los datos del historial, la interfaz puede actualizarse automáticamente.
     val snackbarHostState = remember { SnackbarHostState() }
+
+    // ----- 02.3 ESTADOS DE FORMULARIOS CRUD -----
     // CRUD PROBADORES: diálogos para agregar, renombrar y eliminar.
     var showAddRoom by remember { mutableStateOf(false) }
     var renameRoom by remember { mutableStateOf<FittingRoom?>(null) }
@@ -158,13 +172,17 @@ fun HomeScreen(rooms: List<FittingRoom>, now: Long, viewModel: FittingRoomViewMo
     var showAddUsage by remember { mutableStateOf(false) }
     var editUsage by remember { mutableStateOf<RoomUsageEntity?>(null) }
     var deleteUsage by remember { mutableStateOf<RoomUsageEntity?>(null) }
+    // ----- 02.4 MENSAJES Y SNACKBAR -----
     // SNACKBAR: muestra el mensaje y avisa al ViewModel que ya se mostró.
-    LaunchedEffect(message) {
+    LaunchedEffect(message) { //	Ejecuta una corrutina asociada a la composición.
         message?.let {
             snackbarHostState.showSnackbar(it)
             viewModel.consumeMessage()
         }
     }
+    // ==========================================
+    // 02.5 CÁMARA: CAPTURA Y GUARDADO DE FOTOS
+    // ==========================================
     var captureRoomId by remember { mutableStateOf<Int?>(null) }
     var captureKind by remember { mutableStateOf<PhotoKind?>(null) }
     var captureFile by remember { mutableStateOf<File?>(null) }
@@ -205,6 +223,7 @@ fun HomeScreen(rooms: List<FittingRoom>, now: Long, viewModel: FittingRoomViewMo
             Toast.makeText(context, "No se pudo abrir la cámara.", Toast.LENGTH_SHORT).show()
         }
     }
+    // ----- 02.6 ACCESO Y PERMISOS POR ROL -----
     if (selectedRole == null) {
         RoleEntryScreen(
             showError = accessError,
@@ -235,6 +254,9 @@ fun HomeScreen(rooms: List<FittingRoom>, now: Long, viewModel: FittingRoomViewMo
         Destination.HISTORY -> "Historial diario"
     }
 
+    // ==========================================
+    // 02.7 SCAFFOLD Y NAVEGACIÓN ENTRE PANTALLAS
+    // ==========================================
     // SCAFFOLD: organiza encabezado, navegación y contenido.
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -310,6 +332,10 @@ fun HomeScreen(rooms: List<FittingRoom>, now: Long, viewModel: FittingRoomViewMo
             }
         }
     }
+
+    // ==========================================
+    // 02.8 FORMULARIOS: CONEXIÓN CON VIEWMODEL
+    // ==========================================
     // DIÁLOGO: se abre al seleccionar un probador para editar.
     editRoom?.let { room ->
         EditItemsDialog(
@@ -401,10 +427,16 @@ fun HomeScreen(rooms: List<FittingRoom>, now: Long, viewModel: FittingRoomViewMo
         )
     }
 }
+// FIN DE HOMESCREEN
+
+
 
 @Composable
 // PANTALLA: permite ingresar como administrador o invitado.
 // CONEXIÓN: valida el acceso mediante AdminLoginValidator.
+// ==========================================
+// 03. FORMULARIO DE ACCESO
+// ==========================================
 private fun RoleEntryScreen(
     showError: Boolean,
     onInputChanged: () -> Unit,
@@ -468,6 +500,9 @@ private fun RoleEntryScreen(
     }
 }
 
+// ==========================================
+// 04. PANTALLA DE INICIO Y ANIMACIÓN DE OCUPACIÓN
+// ==========================================
 @Composable
 // PANTALLA: resume probadores disponibles, ocupados y en alerta.
 private fun DashboardScreen(
@@ -529,7 +564,9 @@ private fun DashboardScreen(
         Spacer(Modifier.height(18.dp))
     }
 }
-
+// ==========================================
+// 05. TARJETAS DE INDICADORES
+// ==========================================
 @Composable
 // COMPONENTE: muestra una cifra destacada en una tarjeta.
 private fun MetricCard(title: String, value: String, icon: androidx.compose.ui.graphics.vector.ImageVector, tint: Color, modifier: Modifier = Modifier) {
@@ -542,6 +579,9 @@ private fun MetricCard(title: String, value: String, icon: androidx.compose.ui.g
     }
 }
 
+// ==========================================
+// 06. TARJETA RESUMEN DEL PROBADOR
+// ==========================================
 @Composable
 // COMPONENTE: muestra un resumen de un probador en uso o limpieza.
 private fun RoomPreviewCard(room: FittingRoom, now: Long) {
@@ -578,6 +618,9 @@ private fun RoomPreviewCard(room: FittingRoom, now: Long) {
     }
 }
 
+// ==========================================
+// 07. PANTALLA DE PROBADORES Y FILTROS
+// ==========================================
 @Composable
 // PANTALLA: lista y filtra probadores según los permisos del usuario.
 private fun RoomsScreen(
@@ -646,6 +689,9 @@ private fun RoomsScreen(
     }
 }
 
+// ==========================================
+// 08. TARJETA DE PROBADOR PARA INVITADOS
+// ==========================================
 @Composable
 // COMPONENTE: muestra al invitado el estado de un probador.
 private fun UserStatusCard(room: FittingRoom) {
@@ -678,6 +724,9 @@ private fun UserStatusCard(room: FittingRoom) {
 @Composable
 // COMPONENTE: muestra estado, tiempo, fotos y acciones del probador.
 // CONEXIÓN: comunica las acciones mediante callbacks a HomeScreen.
+// ==========================================
+// 09. TARJETA PRINCIPAL DEL PROBADOR
+// ==========================================
 private fun RoomCard(
     room: FittingRoom,
     now: Long,
@@ -843,6 +892,9 @@ private fun RoomCard(
     }
 }
 
+// ==========================================
+// 10. CÁMARA: VISUALIZACIÓN DE FOTOGRAFÍAS
+// ==========================================
 @Composable
 // COMPONENTE: carga y muestra una foto guardada en el dispositivo.
 private fun PhotoPreview(path: String, label: String) {
@@ -870,6 +922,9 @@ private fun PhotoPreview(path: String, label: String) {
     }
 }
 
+// ==========================================
+// 11. ANIMACIÓN DE COLOR DEL ESTADO
+// ==========================================
 @Composable
 // COMPONENTE: representa el estado del probador con una etiqueta.
 private fun StatusPill(room: FittingRoom, now: Long) {
@@ -899,6 +954,9 @@ private fun StatusPill(room: FittingRoom, now: Long) {
     }
 }
 
+// ==========================================
+// 12. PANTALLA DE ALERTAS
+// ==========================================
 @Composable
 // PANTALLA: muestra probadores que alcanzaron el límite de ocupación.
 private fun AlertsScreen(
@@ -935,6 +993,9 @@ private fun AlertsScreen(
     }
 }
 
+// ==========================================
+// 13. FORMULARIO DE EDICIÓN DE PRENDAS
+// ==========================================
 @Composable
 // DIÁLOGO: permite corregir prendas sin crear una nueva atención.
 // CONEXIÓN: envía la cantidad al ViewModel mediante un callback.
@@ -979,6 +1040,9 @@ private fun EditItemsDialog(
     )
 }
 
+// ==========================================
+// 14. FORMULARIO DE ASIGNACIÓN
+// ==========================================
 @Composable
 // DIÁLOGO: solicita prendas y categoría para asignar un probador.
 // CONEXIÓN: muestra errores del ViewModel y envía el formulario.
@@ -1020,7 +1084,9 @@ private fun AssignmentDialog(room: FittingRoom, errors: Map<String, String>, onD
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } }
     )
 }
-
+// ==========================================
+// 15. COMPONENTE DE MENSAJES VACÍOS
+// ==========================================
 @Composable
 // COMPONENTE: muestra un mensaje cuando no hay resultados.
 private fun EmptyMessage(title: String, detail: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier = Modifier) {
@@ -1032,6 +1098,9 @@ private fun EmptyMessage(title: String, detail: String, icon: androidx.compose.u
         }
     }
 }
+// ==========================================
+// 16. FUNCIÓN DE CÁLCULO DEL TIEMPO
+// ==========================================
 
 // FUNCIÓN: convierte milisegundos transcurridos a minutos u horas.
 private fun elapsed(startedAt: Long?, now: Long): String {

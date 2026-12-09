@@ -29,6 +29,11 @@ data class RoomEntity(
     val cleaningPhotoPath: String? = null   // Ruta de foto de limpieza.
 ) {
 
+
+
+
+
+
     // TODOMAIN: convierte datos de SQLite al modelo FittingRoom.
     // CONEXIÓN: el Repository utiliza esta conversión.
     fun toDomain() = FittingRoom(
