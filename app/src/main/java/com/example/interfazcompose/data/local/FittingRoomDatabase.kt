@@ -21,6 +21,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
     exportSchema = false
 )
 
+// abst: clase base que no se puede instanciar directamente y sirve como molde para otras clases.
 abstract class FittingRoomDatabase : RoomDatabase() {
 
     // ROOMDAO: proporciona acceso a las consultas de SQLite.

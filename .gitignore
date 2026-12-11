@@ -14,3 +14,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Archivos privados de firma
+keystore.properties
+*.jks
+*.keystore
