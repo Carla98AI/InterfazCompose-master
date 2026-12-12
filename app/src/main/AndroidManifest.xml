@@ -12,7 +12,7 @@
       android:required="false" />
 
   <!-- Permiso de cámara -->
-    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- <uses-permission android:name="android.permission.CAMERA" />-->
     <!-- INTERNET: conexión con el backend Spring Boot. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- NOTIFICACIONES: permiso para Android 13 o superior. -->
