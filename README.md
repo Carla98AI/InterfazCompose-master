@@ -393,8 +393,8 @@ backend/src/main/java/cl/duoc/dsy1105/rinconsur/
 
 ## Planificación y control de versiones
 
-- Tablero Trello: _agregar enlace_
-- Repositorio GitHub: _agregar enlace_
+- Tablero Trello: _https://trello.com/b/15rsI5Vs_
+- Repositorio GitHub: _https://github.com/Carla98AI/InterfazCompose-master.git_
 
 
 ### Resultados de pruebas automatizadas
